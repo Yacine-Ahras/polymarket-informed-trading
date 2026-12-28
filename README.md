@@ -5,7 +5,7 @@ Detection, validation and the limits of copy-trading, using the complete on-chai
 **Full write-up:** [docs/Polymarket_Informed_Trading_AHRAS.pdf](docs/Polymarket_Informed_Trading_AHRAS.pdf)
 
 ## Questions
-### , 
+
 1. Do wallets with an insider-like profile earn abnormal returns before secret information becomes public?
 2. Can a trader exploit them by copying such wallets in real time?
 
@@ -15,14 +15,18 @@ Detection, validation and the limits of copy-trading, using the complete on-chai
 
 ![Excess of suspect wallets by cohort](docs/figures/excess_by_cohort.png)
 
-**Part II: it cannot be exploited with simple rules.** Four real-time backtests, including a walk-forward design and a fully pre-specified rule, show no edge out of sample:
+**Part II: it cannot be exploited with simple rules.**
 
-| Backtest | Out-of-sample result |
-|---|---|
-| Grid of 243 rules, trained on 2024-2025, tested on 2026 | +208% on 7 positions, driven by two events |
-| Walk-forward, 324 rules (test 2025, then 2026) | -34.9% per position, p = 0.93; no rule profitable in 2025 |
-| Simplified rule on stakes of at least $10,000 (9 rules) | +0.6%, p = 0.51; 0 of 9 rules profitable in 2025, 9 of 9 in 2026 |
-| Pre-specified: any bet of at least $10,000 within 48 h of the market's end date | excess -0.006; +20.5% return due to a single bet |
+The strategy is copy-trading: when a bet looks informed, a follower places the same bet. A **rule** is a filter that decides which bets to copy, using only information available when the bet is placed: the age of the wallet, how many markets it has traded before, the stake, the price paid and the bet's share of 24 h volume. For example, "copy any bet of at least $10,000 made by a wallet with no prior market, at a price of 0.25 or less". In every backtest the follower enters 60 seconds after the signal at the next market price, stakes $100, takes one position per market and holds it until resolution.
+
+| Backtest | What is tested | Out-of-sample result |
+|---|---|---|
+| 1. Simple split | 243 rules (3 values for each of the 5 filters). The best rule on 2024-2025 is frozen and applied to 2026. | +208% on only 7 positions, driven by two events |
+| 2. Walk-forward | 324 rules. The best rule is chosen on past data only, then tested on the next year: train 2024, test 2025, then train 2024-2025, test 2026. | -34.9% per position, p = 0.93. No rule profitable in 2025 |
+| 3. Large bets only | Stake fixed at $10,000 or more, any wallet age. Only 2 filters vary (prior markets, price paid), so 9 rules and little room for overfitting. | +0.6%, p = 0.51. 0 of 9 rules profitable in 2025, 9 of 9 in 2026 |
+| 4. Pre-specified | One rule fixed in advance, nothing calibrated: copy any bet of $10,000 or more placed within 48 h of the market's scheduled end date. | Excess -0.006. The +20.5% return comes from a single bet |
+
+The figure below details backtest 3. Each pair of bars is one of the 9 rules (maximum prior markets of the wallet / maximum entry price) and shows its return per position when tested on 2025 (grey) and on 2026 (black). Every rule loses in 2025 and wins in 2026: the result depends on the year, not on the rule.
 
 ![Test returns of the nine rules](docs/figures/rules_2025_vs_2026.png)
 
