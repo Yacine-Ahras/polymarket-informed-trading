@@ -5,7 +5,7 @@ Detection, validation and the limits of copy-trading, using the complete on-chai
 **Full write-up:** [docs/Polymarket_Informed_Trading_AHRAS.pdf](docs/Polymarket_Informed_Trading_AHRAS.pdf)
 
 ## Questions
-
+### , 
 1. Do wallets with an insider-like profile earn abnormal returns before secret information becomes public?
 2. Can a trader exploit them by copying such wallets in real time?
 
